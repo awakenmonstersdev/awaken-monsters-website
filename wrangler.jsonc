@@ -1,0 +1,7 @@
+{
+  "name": "awaken-monsters-website",
+  "compatibility_date": "2026-12-30",
+  "assets": {
+    "directory": "./public"
+  }
+}
