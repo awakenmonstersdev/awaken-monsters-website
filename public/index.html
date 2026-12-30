@@ -1,12 +1,244 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AWAKEN MONSTERS - Official Website">
   <title>AWAKEN MONSTERS - Official Website</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #10141d;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 22px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.3s, padding 0.3s;
+    }
+
+    header.scrolled {
+      background: rgba(12, 17, 27, 0.95);
+      padding-top: 14px;
+      padding-bottom: 14px;
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 19px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #70baff;
+    }
+
+    .language {
+      color: #aab5c5;
+      font-size: 11px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .menu-button {
+      display: none;
+      background: none;
+      border: 0;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 20px 60px;
+      background:
+        radial-gradient(ellipse at center, #263b58 0%, #151e2d 45%, #10141d 80%);
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 68px);
+      letter-spacing: 5px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: #aab5c5;
+      letter-spacing: 3px;
+      font-size: 13px;
+    }
+
+    section.content {
+      min-height: 360px;
+      padding: 110px 8%;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    section.content h2 {
+      font-size: 28px;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+
+    section.content p {
+      color: #aab5c5;
+      line-height: 1.8;
+    }
+
+    footer {
+      padding: 35px 20px;
+      text-align: center;
+      color: #788496;
+      font-size: 12px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    @media (max-width: 900px) {
+      .menu-button {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 25px 5%;
+        background: rgba(12, 17, 27, 0.98);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+      }
+
+      nav.open {
+        display: flex;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>AWAKEN MONSTERS</h1>
-  <p>Official Website - Coming Soon</p>
+
+  <header id="header">
+    <a href="#home" class="logo">AWAKEN MONSTERS</a>
+
+    <nav id="nav">
+      <a href="#home">HOME</a>
+      <a href="#game">GAME</a>
+      <a href="#monsters">MONSTERS</a>
+      <a href="#tools">BATTLE TOOLS</a>
+      <a href="#news">NEWS</a>
+      <a href="#guide">GUIDE</a>
+      <span class="language">JP / EN</span>
+    </nav>
+
+    <button class="menu-button" id="menuButton"
+      aria-label="メニューを開く" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <h1>AWAKEN MONSTERS</h1>
+        <p>OFFICIAL WEBSITE</p>
+      </div>
+    </section>
+
+    <section class="content" id="game">
+      <h2>GAME</h2>
+      <p>Discover the world of AWAKEN MONSTERS.</p>
+    </section>
+
+    <section class="content" id="monsters">
+      <h2>MONSTERS</h2>
+      <p>Meet the monsters.</p>
+    </section>
+
+    <section class="content" id="tools">
+      <h2>BATTLE TOOLS</h2>
+      <p>Build your strategy. Master the battle.</p>
+    </section>
+
+    <section class="content" id="news">
+      <h2>NEWS</h2>
+      <p>Latest news and updates.</p>
+    </section>
+
+    <section class="content" id="guide">
+      <h2>GUIDE</h2>
+      <p>Learn more about the game.</p>
+    </section>
+  </main>
+
+  <footer>
+    © AWAKEN MONSTERS
+  </footer>
+
+  <script>
+    const header = document.getElementById("header");
+    const nav = document.getElementById("nav");
+    const menuButton = document.getElementById("menuButton");
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 30);
+    });
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", isOpen);
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+  </script>
+
 </body>
 </html>
