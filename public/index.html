@@ -6,7 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="AWAKEN MONSTERS - Official Website">
   <title>AWAKEN MONSTERS - Official Website</title>
+
   <style>
+    :root {
+      --bg: #10141d;
+      --text: #ffffff;
+      --subtext: #aab5c5;
+      --accent: #70baff;
+      --header-bg: rgba(12, 17, 27, 0.95);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -18,9 +27,9 @@
     }
 
     body {
-      background: #10141d;
-      color: #ffffff;
-      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, "Noto Sans JP", sans-serif;
     }
 
     header {
@@ -37,14 +46,14 @@
     }
 
     header.scrolled {
-      background: rgba(12, 17, 27, 0.95);
+      background: var(--header-bg);
       padding-top: 14px;
       padding-bottom: 14px;
       backdrop-filter: blur(12px);
     }
 
     .logo {
-      color: #ffffff;
+      color: var(--text);
       text-decoration: none;
       font-size: 19px;
       font-weight: bold;
@@ -59,7 +68,7 @@
     }
 
     nav a {
-      color: #ffffff;
+      color: var(--text);
       text-decoration: none;
       font-size: 12px;
       letter-spacing: 1px;
@@ -67,14 +76,29 @@
     }
 
     nav a:hover {
-      color: #70baff;
+      color: var(--accent);
     }
 
     .language {
-      color: #aab5c5;
-      font-size: 11px;
-      letter-spacing: 1px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      color: var(--subtext);
+      font-size: 12px;
       white-space: nowrap;
+    }
+
+    .language button {
+      background: none;
+      border: none;
+      color: var(--subtext);
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .language button.active {
+      color: var(--accent);
+      font-weight: bold;
     }
 
     .menu-button {
@@ -86,15 +110,50 @@
       cursor: pointer;
     }
 
+    /* HERO */
+
     .hero {
+      position: relative;
       min-height: 100vh;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 120px 20px 60px;
       background:
         radial-gradient(ellipse at center, #263b58 0%, #151e2d 45%, #10141d 80%);
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-video {
+      display: block;
+    }
+
+    .hero-mobile-image {
+      display: none;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 10, 20, 0.15),
+        rgba(5, 10, 20, 0.45)
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 120px 20px 60px;
     }
 
     .hero h1 {
@@ -104,9 +163,27 @@
     }
 
     .hero p {
-      color: #aab5c5;
+      color: #d0d9e6;
       letter-spacing: 3px;
       font-size: 13px;
+    }
+
+    .skip-button {
+      position: absolute;
+      z-index: 3;
+      right: 35px;
+      bottom: 35px;
+      padding: 12px 22px;
+      background: rgba(0, 0, 0, 0.45);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.5);
+      cursor: pointer;
+      letter-spacing: 1px;
+      font-size: 12px;
+    }
+
+    .skip-button:hover {
+      background: rgba(255,255,255,0.2);
     }
 
     section.content {
@@ -123,7 +200,7 @@
     }
 
     section.content p {
-      color: #aab5c5;
+      color: var(--subtext);
       line-height: 1.8;
     }
 
@@ -136,6 +213,10 @@
     }
 
     @media (max-width: 900px) {
+      header {
+        padding: 18px 5%;
+      }
+
       .menu-button {
         display: block;
       }
@@ -147,7 +228,7 @@
         left: 0;
         width: 100%;
         padding: 25px 5%;
-        background: rgba(12, 17, 27, 0.98);
+        background: var(--header-bg);
         flex-direction: column;
         align-items: flex-start;
         gap: 22px;
@@ -156,22 +237,45 @@
       nav.open {
         display: flex;
       }
+
+      .hero-video {
+        display: none;
+      }
+
+      .hero-mobile-image {
+        display: block;
+      }
+
+      .skip-button {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: clamp(28px, 8vw, 44px);
+        letter-spacing: 2px;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <header id="header">
     <a href="#home" class="logo">AWAKEN MONSTERS</a>
 
     <nav id="nav">
-      <a href="#home">HOME</a>
-      <a href="#game">GAME</a>
-      <a href="#monsters">MONSTERS</a>
-      <a href="#tools">BATTLE TOOLS</a>
-      <a href="#news">NEWS</a>
-      <a href="#guide">GUIDE</a>
-      <span class="language">JP / EN</span>
+      <a href="#home" data-ja="ホーム" data-en="HOME">ホーム</a>
+      <a href="#game" data-ja="ゲーム紹介" data-en="GAME">ゲーム紹介</a>
+      <a href="#monsters" data-ja="モンスター" data-en="MONSTERS">モンスター</a>
+      <a href="#tools" data-ja="バトルツール" data-en="BATTLE TOOLS">バトルツール</a>
+      <a href="#news" data-ja="ニュース" data-en="NEWS">ニュース</a>
+      <a href="#guide" data-ja="ガイド" data-en="GUIDE">ガイド</a>
+
+      <div class="language">
+        <button id="jpButton" class="active" type="button">日本語</button>
+        <span>/</span>
+        <button id="enButton" type="button">EN</button>
+      </div>
     </nav>
 
     <button class="menu-button" id="menuButton"
@@ -179,37 +283,87 @@
   </header>
 
   <main>
+
     <section class="hero" id="home">
-      <div>
+
+      <!-- PC用動画：素材完成後にファイルを配置 -->
+      <video
+        class="hero-media hero-video"
+        id="heroVideo"
+        autoplay
+        muted
+        playsinline
+        preload="none">
+        <source src="/videos/hero-pc.mp4" type="video/mp4">
+      </video>
+
+      <!-- スマホ用静止画：素材完成後にファイルを配置 -->
+      <img
+        class="hero-media hero-mobile-image"
+        src="/images/hero-mobile.jpg"
+        alt="AWAKEN MONSTERS">
+
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
         <h1>AWAKEN MONSTERS</h1>
-        <p>OFFICIAL WEBSITE</p>
+        <p data-ja="公式サイト" data-en="OFFICIAL WEBSITE">
+          公式サイト
+        </p>
       </div>
+
+      <button class="skip-button" id="skipButton"
+        data-ja="スキップ →" data-en="SKIP →">
+        スキップ →
+      </button>
+
     </section>
 
     <section class="content" id="game">
-      <h2>GAME</h2>
-      <p>Discover the world of AWAKEN MONSTERS.</p>
+      <h2 data-ja="ゲーム紹介" data-en="GAME">ゲーム紹介</h2>
+      <p
+        data-ja="AWAKEN MONSTERSの世界とバトルシステムを紹介します。"
+        data-en="Discover the world and battle system of AWAKEN MONSTERS.">
+        AWAKEN MONSTERSの世界とバトルシステムを紹介します。
+      </p>
     </section>
 
     <section class="content" id="monsters">
-      <h2>MONSTERS</h2>
-      <p>Meet the monsters.</p>
+      <h2 data-ja="モンスター" data-en="MONSTERS">モンスター</h2>
+      <p
+        data-ja="個性豊かなモンスターたちを紹介します。"
+        data-en="Meet the monsters of AWAKEN MONSTERS.">
+        個性豊かなモンスターたちを紹介します。
+      </p>
     </section>
 
     <section class="content" id="tools">
-      <h2>BATTLE TOOLS</h2>
-      <p>Build your strategy. Master the battle.</p>
+      <h2 data-ja="バトルツール" data-en="BATTLE TOOLS">バトルツール</h2>
+      <p
+        data-ja="戦略を組み立て、バトルを極めよう。"
+        data-en="Build your strategy. Master the battle.">
+        戦略を組み立て、バトルを極めよう。
+      </p>
     </section>
 
     <section class="content" id="news">
-      <h2>NEWS</h2>
-      <p>Latest news and updates.</p>
+      <h2 data-ja="ニュース" data-en="NEWS">ニュース</h2>
+      <p
+        data-ja="最新情報やアップデート情報をお届けします。"
+        data-en="Latest news and updates.">
+        最新情報やアップデート情報をお届けします。
+      </p>
     </section>
 
     <section class="content" id="guide">
-      <h2>GUIDE</h2>
-      <p>Learn more about the game.</p>
+      <h2 data-ja="ガイド" data-en="GUIDE">ガイド</h2>
+      <p
+        data-ja="ゲームのルールやシステムを確認できます。"
+        data-en="Learn more about the game rules and systems.">
+        ゲームのルールやシステムを確認できます。
+      </p>
     </section>
+
   </main>
 
   <footer>
@@ -220,11 +374,17 @@
     const header = document.getElementById("header");
     const nav = document.getElementById("nav");
     const menuButton = document.getElementById("menuButton");
+    const video = document.getElementById("heroVideo");
+    const skipButton = document.getElementById("skipButton");
 
+    let currentLanguage = "ja";
+
+    // ヘッダーのスクロール表示
     window.addEventListener("scroll", () => {
       header.classList.toggle("scrolled", window.scrollY > 30);
     });
 
+    // スマホメニュー
     menuButton.addEventListener("click", () => {
       const isOpen = nav.classList.toggle("open");
       menuButton.setAttribute("aria-expanded", isOpen);
@@ -238,6 +398,66 @@
         menuButton.textContent = "☰";
       });
     });
+
+    // 言語切り替え
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
+
+      document.querySelectorAll("[data-ja]").forEach(element => {
+        element.textContent = element.dataset[language];
+      });
+
+      document.getElementById("jpButton").classList.toggle(
+        "active", language === "ja"
+      );
+
+      document.getElementById("enButton").classList.toggle(
+        "active", language === "en"
+      );
+
+      menuButton.setAttribute(
+        "aria-label",
+        language === "ja" ? "メニューを開く" : "Open menu"
+      );
+
+      document.title = "AWAKEN MONSTERS - " +
+        (language === "ja" ? "公式サイト" : "Official Website");
+    }
+
+    document.getElementById("jpButton").addEventListener("click", () => {
+      setLanguage("ja");
+    });
+
+    document.getElementById("enButton").addEventListener("click", () => {
+      setLanguage("en");
+    });
+
+    // オープニング動画を終了してページへ進む
+    function finishOpening() {
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+        video.style.display = "none";
+      }
+
+      skipButton.style.display = "none";
+    }
+
+    skipButton.addEventListener("click", finishOpening);
+
+    video.addEventListener("ended", () => {
+      finishOpening();
+    });
+
+    // 動画ファイルがまだない場合のエラー対策
+    video.addEventListener("error", () => {
+      video.style.display = "none";
+      skipButton.style.display = "none";
+    });
+
+    // 初期表示
+    setLanguage("ja");
   </script>
 
 </body>
