@@ -10,9 +10,12 @@
   <style>
     :root {
       --bg: #10141d;
+      --panel: #192333;
+      --panel-light: #202e41;
       --text: #ffffff;
       --subtext: #aab5c5;
       --accent: #70baff;
+      --gold: #d8b66a;
       --header-bg: rgba(12, 17, 27, 0.95);
     }
 
@@ -31,6 +34,8 @@
       color: var(--text);
       font-family: Arial, "Noto Sans JP", sans-serif;
     }
+
+    /* HEADER */
 
     header {
       position: fixed;
@@ -121,7 +126,12 @@
       justify-content: center;
       text-align: center;
       background:
-        radial-gradient(ellipse at center, #263b58 0%, #151e2d 45%, #10141d 80%);
+        radial-gradient(
+          ellipse at center,
+          #263b58 0%,
+          #151e2d 45%,
+          #10141d 80%
+        );
     }
 
     .hero-media {
@@ -186,8 +196,177 @@
       background: rgba(255,255,255,0.2);
     }
 
+    /* COMMON SECTION */
+
+    .section-inner {
+      width: min(1200px, 84%);
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+    }
+
+    .section-description {
+      color: var(--subtext);
+      line-height: 2;
+      font-size: 15px;
+    }
+
+    /* GAME SECTION */
+
+    .game-section {
+      padding: 120px 0 130px;
+      background:
+        linear-gradient(
+          145deg,
+          #111a29 0%,
+          #172438 55%,
+          #101722 100%
+        );
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .game-intro {
+      max-width: 760px;
+      margin-bottom: 55px;
+    }
+
+    .game-intro .section-description {
+      max-width: 680px;
+    }
+
+    .game-screen-placeholder {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 70px;
+      background:
+        radial-gradient(
+          ellipse at center,
+          #30435c 0%,
+          #1b293c 55%,
+          #111925 100%
+        );
+      border: 1px solid rgba(112,186,255,0.25);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+
+    .game-screen-placeholder::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      pointer-events: none;
+    }
+
+    .placeholder-text {
+      position: relative;
+      color: rgba(255,255,255,0.55);
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-align: center;
+    }
+
+    .game-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 90px;
+    }
+
+    .feature-card {
+      padding: 30px 26px;
+      background: rgba(255,255,255,0.035);
+      border-top: 2px solid var(--accent);
+      min-height: 190px;
+    }
+
+    .feature-number {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 21px;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .feature-card p {
+      color: var(--subtext);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .systems-heading {
+      font-size: 24px;
+      letter-spacing: 2px;
+      margin-bottom: 28px;
+    }
+
+    .game-systems {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .system-card {
+      position: relative;
+      padding: 38px 32px;
+      min-height: 190px;
+      background:
+        linear-gradient(
+          135deg,
+          rgba(32,46,65,0.95),
+          rgba(22,32,47,0.95)
+        );
+      border: 1px solid rgba(216,182,106,0.3);
+    }
+
+    .system-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--gold);
+    }
+
+    .system-card h3 {
+      color: var(--gold);
+      font-size: 22px;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .system-card p {
+      color: var(--subtext);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    /* OTHER SECTIONS */
+
     section.content {
-      min-height: 360px;
+      min-height: 330px;
       padding: 110px 8%;
       text-align: center;
       border-top: 1px solid rgba(255,255,255,0.07);
@@ -204,6 +383,8 @@
       line-height: 1.8;
     }
 
+    /* FOOTER */
+
     footer {
       padding: 35px 20px;
       text-align: center;
@@ -211,6 +392,8 @@
       font-size: 12px;
       border-top: 1px solid rgba(255,255,255,0.07);
     }
+
+    /* MOBILE */
 
     @media (max-width: 900px) {
       header {
@@ -254,6 +437,64 @@
         font-size: clamp(28px, 8vw, 44px);
         letter-spacing: 2px;
       }
+
+      .section-inner {
+        width: 88%;
+      }
+
+      .game-section {
+        padding: 85px 0 95px;
+      }
+
+      .game-intro {
+        margin-bottom: 38px;
+      }
+
+      .game-screen-placeholder {
+        margin-bottom: 48px;
+      }
+
+      .game-features {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-bottom: 65px;
+      }
+
+      .feature-card {
+        min-height: auto;
+        padding: 25px;
+      }
+
+      .game-systems {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .system-card {
+        min-height: auto;
+        padding: 30px 26px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 15px;
+        letter-spacing: 1px;
+      }
+
+      .hero-content {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+
+      .section-description {
+        font-size: 14px;
+      }
+
+      .placeholder-text {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
     }
   </style>
 </head>
@@ -278,26 +519,32 @@
       </div>
     </nav>
 
-    <button class="menu-button" id="menuButton"
-      aria-label="メニューを開く" aria-expanded="false">☰</button>
+    <button
+      class="menu-button"
+      id="menuButton"
+      aria-label="メニューを開く"
+      aria-expanded="false"
+      type="button">☰</button>
   </header>
 
   <main>
 
+    <!-- HERO -->
+
     <section class="hero" id="home">
 
-      <!-- PC用動画：素材完成後にファイルを配置 -->
+      <!-- PC用オープニング動画 -->
       <video
         class="hero-media hero-video"
         id="heroVideo"
         autoplay
         muted
         playsinline
-        preload="none">
+        preload="metadata">
         <source src="/videos/hero-pc.mp4" type="video/mp4">
       </video>
 
-      <!-- スマホ用静止画：素材完成後にファイルを配置 -->
+      <!-- スマホ用キービジュアル -->
       <img
         class="hero-media hero-mobile-image"
         src="/images/hero-mobile.jpg"
@@ -312,24 +559,153 @@
         </p>
       </div>
 
-      <button class="skip-button" id="skipButton"
-        data-ja="スキップ →" data-en="SKIP →">
+      <button
+        class="skip-button"
+        id="skipButton"
+        type="button"
+        data-ja="スキップ →"
+        data-en="SKIP →">
         スキップ →
       </button>
 
     </section>
 
-    <section class="content" id="game">
-      <h2 data-ja="ゲーム紹介" data-en="GAME">ゲーム紹介</h2>
-      <p
-        data-ja="AWAKEN MONSTERSの世界とバトルシステムを紹介します。"
-        data-en="Discover the world and battle system of AWAKEN MONSTERS.">
-        AWAKEN MONSTERSの世界とバトルシステムを紹介します。
-      </p>
+    <!-- GAME -->
+
+    <section class="game-section" id="game">
+      <div class="section-inner">
+
+        <div class="game-intro">
+          <p
+            class="section-eyebrow"
+            data-ja="ABOUT THE GAME"
+            data-en="ABOUT THE GAME">
+            ABOUT THE GAME
+          </p>
+
+          <h2
+            class="section-heading"
+            data-ja="ゲーム紹介"
+            data-en="GAME">
+            ゲーム紹介
+          </h2>
+
+          <p
+            class="section-description"
+            data-ja="AWAKEN MONSTERSは、モンスターを育成・編成し、プレイヤー同士の対戦を楽しむターン制バトルゲームです。勝敗を左右するのは、プレイヤー自身の知識と意思決定。相手の行動を読み、最適な戦略を組み立てよう。"
+            data-en="AWAKEN MONSTERS is a turn-based competitive monster battle game. Victory depends on your knowledge and decisions. Read your opponent, build your team, and create your own strategy.">
+            AWAKEN MONSTERSは、モンスターを育成・編成し、プレイヤー同士の対戦を楽しむターン制バトルゲームです。勝敗を左右するのは、プレイヤー自身の知識と意思決定。相手の行動を読み、最適な戦略を組み立てよう。
+          </p>
+        </div>
+
+        <!-- ゲーム画面画像は完成後に差し替え -->
+
+        <div class="game-screen-placeholder">
+          <span
+            class="placeholder-text"
+            data-ja="GAMEPLAY SCREEN"
+            data-en="GAMEPLAY SCREEN">
+            GAMEPLAY SCREEN
+          </span>
+        </div>
+
+        <!-- GAME FEATURES -->
+
+        <div class="game-features">
+
+          <div class="feature-card">
+            <p class="feature-number">01 / PREDICTION</p>
+
+            <h3
+              data-ja="読み合い"
+              data-en="PREDICTION">
+              読み合い
+            </h3>
+
+            <p
+              data-ja="相手の選択を予測し、先を読む。限られた情報から最善の一手を導き出そう。"
+              data-en="Anticipate your opponent's choices and stay one step ahead. Find the best move from the information available.">
+              相手の選択を予測し、先を読む。限られた情報から最善の一手を導き出そう。
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <p class="feature-number">02 / TEAM BUILDING</p>
+
+            <h3
+              data-ja="編成"
+              data-en="TEAM BUILDING">
+              編成
+            </h3>
+
+            <p
+              data-ja="モンスターの能力や技の組み合わせを考え、自分だけの戦略的なパーティを構築しよう。"
+              data-en="Combine monster abilities and moves to build a party that fits your strategy.">
+              モンスターの能力や技の組み合わせを考え、自分だけの戦略的なパーティを構築しよう。
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <p class="feature-number">03 / DECISION</p>
+
+            <h3
+              data-ja="判断"
+              data-en="DECISION">
+              判断
+            </h3>
+
+            <p
+              data-ja="状況を見極め、攻めるか守るかを決断。ひとつひとつの選択が勝敗を分ける。"
+              data-en="Read the situation and decide when to attack or defend. Every decision can change the outcome.">
+              状況を見極め、攻めるか守るかを決断。ひとつひとつの選択が勝敗を分ける。
+            </p>
+          </div>
+
+        </div>
+
+        <!-- UNIQUE SYSTEMS -->
+
+        <h3
+          class="systems-heading"
+          data-ja="独自のバトルシステム"
+          data-en="UNIQUE BATTLE SYSTEMS">
+          独自のバトルシステム
+        </h3>
+
+        <div class="game-systems">
+
+          <div class="system-card">
+            <h3>SUPER AWAKENING</h3>
+
+            <p
+              data-ja="モンスターの可能性をさらに引き出す、超覚醒。通常とは異なる力を解き放ち、バトルに新たな選択肢を生み出す。"
+              data-en="Unlock a monster's greater potential through Super Awakening, opening up new possibilities in battle.">
+              モンスターの可能性をさらに引き出す、超覚醒。通常とは異なる力を解き放ち、バトルに新たな選択肢を生み出す。
+            </p>
+          </div>
+
+          <div class="system-card">
+            <h3>OVERDRIVE</h3>
+
+            <p
+              data-ja="バトルの流れを変えるオーバードライブ。使いどころを見極め、勝利への一手につなげよう。"
+              data-en="Overdrive can change the flow of battle. Choose the right moment and turn the tide in your favor.">
+              バトルの流れを変えるオーバードライブ。使いどころを見極め、勝利への一手につなげよう。
+            </p>
+          </div>
+
+        </div>
+
+      </div>
     </section>
 
+    <!-- MONSTERS -->
+
     <section class="content" id="monsters">
-      <h2 data-ja="モンスター" data-en="MONSTERS">モンスター</h2>
+      <h2 data-ja="モンスター" data-en="MONSTERS">
+        モンスター
+      </h2>
+
       <p
         data-ja="個性豊かなモンスターたちを紹介します。"
         data-en="Meet the monsters of AWAKEN MONSTERS.">
@@ -337,8 +713,13 @@
       </p>
     </section>
 
+    <!-- BATTLE TOOLS -->
+
     <section class="content" id="tools">
-      <h2 data-ja="バトルツール" data-en="BATTLE TOOLS">バトルツール</h2>
+      <h2 data-ja="バトルツール" data-en="BATTLE TOOLS">
+        バトルツール
+      </h2>
+
       <p
         data-ja="戦略を組み立て、バトルを極めよう。"
         data-en="Build your strategy. Master the battle.">
@@ -346,8 +727,13 @@
       </p>
     </section>
 
+    <!-- NEWS -->
+
     <section class="content" id="news">
-      <h2 data-ja="ニュース" data-en="NEWS">ニュース</h2>
+      <h2 data-ja="ニュース" data-en="NEWS">
+        ニュース
+      </h2>
+
       <p
         data-ja="最新情報やアップデート情報をお届けします。"
         data-en="Latest news and updates.">
@@ -355,8 +741,13 @@
       </p>
     </section>
 
+    <!-- GUIDE -->
+
     <section class="content" id="guide">
-      <h2 data-ja="ガイド" data-en="GUIDE">ガイド</h2>
+      <h2 data-ja="ガイド" data-en="GUIDE">
+        ガイド
+      </h2>
+
       <p
         data-ja="ゲームのルールやシステムを確認できます。"
         data-en="Learn more about the game rules and systems.">
@@ -377,16 +768,19 @@
     const video = document.getElementById("heroVideo");
     const skipButton = document.getElementById("skipButton");
 
-    let currentLanguage = "ja";
+    let openingFinished = false;
 
-    // ヘッダーのスクロール表示
+    // HEADER SCROLL
+
     window.addEventListener("scroll", () => {
       header.classList.toggle("scrolled", window.scrollY > 30);
     });
 
-    // スマホメニュー
+    // MOBILE MENU
+
     menuButton.addEventListener("click", () => {
       const isOpen = nav.classList.toggle("open");
+
       menuButton.setAttribute("aria-expanded", isOpen);
       menuButton.textContent = isOpen ? "×" : "☰";
     });
@@ -399,9 +793,9 @@
       });
     });
 
-    // 言語切り替え
+    // LANGUAGE SWITCH
+
     function setLanguage(language) {
-      currentLanguage = language;
       document.documentElement.lang = language;
 
       document.querySelectorAll("[data-ja]").forEach(element => {
@@ -409,11 +803,13 @@
       });
 
       document.getElementById("jpButton").classList.toggle(
-        "active", language === "ja"
+        "active",
+        language === "ja"
       );
 
       document.getElementById("enButton").classList.toggle(
-        "active", language === "en"
+        "active",
+        language === "en"
       );
 
       menuButton.setAttribute(
@@ -421,7 +817,8 @@
         language === "ja" ? "メニューを開く" : "Open menu"
       );
 
-      document.title = "AWAKEN MONSTERS - " +
+      document.title =
+        "AWAKEN MONSTERS - " +
         (language === "ja" ? "公式サイト" : "Official Website");
     }
 
@@ -433,11 +830,15 @@
       setLanguage("en");
     });
 
-    // オープニング動画を終了してページへ進む
+    // OPENING VIDEO
+
     function finishOpening() {
+      if (openingFinished) return;
+
+      openingFinished = true;
+
       if (video) {
         video.pause();
-        video.currentTime = 0;
         video.style.display = "none";
       }
 
@@ -446,17 +847,16 @@
 
     skipButton.addEventListener("click", finishOpening);
 
-    video.addEventListener("ended", () => {
+    video.addEventListener("ended", finishOpening);
+
+    // 動画ファイルがまだない場合は背景表示に切り替える
+
+    video.addEventListener("error", () => {
       finishOpening();
     });
 
-    // 動画ファイルがまだない場合のエラー対策
-    video.addEventListener("error", () => {
-      video.style.display = "none";
-      skipButton.style.display = "none";
-    });
+    // INITIAL LANGUAGE
 
-    // 初期表示
     setLanguage("ja");
   </script>
 
