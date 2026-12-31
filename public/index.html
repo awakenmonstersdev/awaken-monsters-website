@@ -383,6 +383,102 @@
       line-height: 1.9;
     }
 
+    /* DAMAGE CALCULATOR SECTION */
+
+    .damage-section {
+      padding: 120px 0 130px;
+      background: linear-gradient(145deg, #101722 0%, #172438 52%, #111a29 100%);
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .damage-intro {
+      max-width: 760px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .damage-intro .section-heading { margin-bottom: 18px; }
+    .damage-intro .section-description { max-width: 680px; margin: 0 auto; }
+
+    .damage-preview {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      max-width: 1050px;
+      margin: 0 auto;
+      background: rgba(9, 15, 25, 0.72);
+      border: 1px solid rgba(112,186,255,0.28);
+      box-shadow: 0 24px 65px rgba(0,0,0,0.28);
+    }
+
+    .damage-preview-main { padding: 34px; border-right: 1px solid rgba(255,255,255,0.08); }
+
+    .preview-topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 30px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .preview-status {
+      padding: 7px 10px;
+      border: 1px solid rgba(216,182,106,0.4);
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .preview-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .preview-field {
+      min-height: 92px;
+      padding: 17px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .preview-field span {
+      display: block;
+      margin-bottom: 13px;
+      color: #8291a5;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+    }
+
+    .preview-field strong { color: #e8edf5; font-size: 14px; font-weight: 500; }
+
+    .damage-preview-result {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 34px 26px;
+      text-align: center;
+      background: radial-gradient(ellipse at center, rgba(48,67,92,0.45), rgba(17,25,37,0.15) 72%);
+    }
+
+    .damage-preview-result span { color: var(--subtext); font-size: 10px; letter-spacing: 2px; }
+    .damage-preview-result strong { display: block; margin: 18px 0 12px; color: var(--gold); font-size: clamp(30px, 4vw, 44px); letter-spacing: 2px; }
+    .damage-preview-result p { color: var(--subtext); font-size: 12px; line-height: 1.8; }
+
+    .related-tools {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      max-width: 1050px;
+      margin: 28px auto 0;
+    }
+
+    .related-tool { padding: 23px 25px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.08); }
+    .related-tool span { display: block; margin-bottom: 9px; color: var(--accent); font-size: 10px; letter-spacing: 2px; }
+    .related-tool h3 { margin-bottom: 7px; font-size: 16px; letter-spacing: 1px; }
+    .related-tool p { color: var(--subtext); font-size: 12px; line-height: 1.7; }
+
     /* OTHER SECTIONS */
 
     section.content {
@@ -480,6 +576,13 @@
         margin-top: 12px;
       }
 
+      .damage-section { padding: 85px 0 95px; }
+      .damage-intro { margin-bottom: 35px; }
+      .damage-preview { grid-template-columns: 1fr; }
+      .damage-preview-main { padding: 25px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .damage-preview-result { padding: 28px 22px; }
+      .related-tools { grid-template-columns: 1fr; gap: 12px; }
+
       .game-features {
         grid-template-columns: 1fr;
         gap: 14px;
@@ -525,6 +628,11 @@
       .game-screen-label {
         font-size: 13px;
       }
+
+      .damage-preview-main { padding: 18px; }
+      .preview-fields { gap: 9px; }
+      .preview-field { min-height: 82px; padding: 12px; }
+      .preview-field strong { font-size: 12px; }
     }
   </style>
 </head>
@@ -538,7 +646,7 @@
       <a href="#home" data-ja="ホーム" data-en="HOME">ホーム</a>
       <a href="#game" data-ja="ゲーム紹介" data-en="GAME">ゲーム紹介</a>
       <a href="#monsters" data-ja="モンスター" data-en="MONSTERS">モンスター</a>
-      <a href="#tools" data-ja="バトルツール" data-en="BATTLE TOOLS">バトルツール</a>
+      <a href="#tools" data-ja="ダメージ計算" data-en="DAMAGE CALC">ダメージ計算</a>
       <a href="#news" data-ja="ニュース" data-en="NEWS">ニュース</a>
       <a href="#guide" data-ja="ガイド" data-en="GUIDE">ガイド</a>
 
@@ -789,20 +897,60 @@
       </p>
     </section>
 
-    <!-- BATTLE TOOLS -->
+    <!-- DAMAGE CALCULATOR -->
 
-    <section class="content" id="tools">
-      <h2 data-ja="バトルツール" data-en="BATTLE TOOLS">
-        バトルツール
-      </h2>
+    <section class="damage-section" id="tools">
+      <div class="section-inner">
+        <div class="damage-intro">
+          <p class="section-eyebrow">BATTLE ANALYSIS</p>
+          <h2 class="section-heading" data-ja="ダメージ計算" data-en="DAMAGE CALCULATOR">ダメージ計算</h2>
+          <p class="section-description"
+            data-ja="モンスターや技の条件を設定して、バトルで与えるダメージを確認。戦略を組み立てるための計算ツールを公開予定です。"
+            data-en="Set your monster and move conditions to check battle damage. A calculation tool to help plan your strategy is coming soon.">
+            モンスターや技の条件を設定して、バトルで与えるダメージを確認。戦略を組み立てるための計算ツールを公開予定です。
+          </p>
+        </div>
 
-      <p
-        data-ja="戦略を組み立て、バトルを極めよう。"
-        data-en="Build your strategy. Master the battle.">
-        戦略を組み立て、バトルを極めよう。
-      </p>
+        <!-- 計算機能の実装前のプレビュー -->
+        <div class="damage-preview">
+          <div class="damage-preview-main">
+            <div class="preview-topline">
+              <span>DAMAGE CALCULATOR</span>
+              <span class="preview-status">COMING SOON</span>
+            </div>
+            <div class="preview-fields">
+              <div class="preview-field"><span>ATTACKER</span><strong>SELECT MONSTER</strong></div>
+              <div class="preview-field"><span>DEFENDER</span><strong>SELECT MONSTER</strong></div>
+              <div class="preview-field"><span>MOVE</span><strong>SELECT MOVE</strong></div>
+              <div class="preview-field"><span>BATTLE CONDITIONS</span><strong>SET CONDITIONS</strong></div>
+            </div>
+          </div>
+          <div class="damage-preview-result">
+            <span>CALCULATION RESULT</span>
+            <strong>— —</strong>
+            <p data-ja="条件を設定すると、ダメージ計算結果がここに表示されます。"
+              data-en="Your damage calculation result will appear here.">
+              条件を設定すると、ダメージ計算結果がここに表示されます。
+            </p>
+          </div>
+        </div>
+
+        <div class="related-tools">
+          <div class="related-tool">
+            <span>COMING LATER</span>
+            <h3 data-ja="素早さ比較" data-en="SPEED COMPARISON">素早さ比較</h3>
+            <p data-ja="モンスター同士の素早さを比較するツール。"
+              data-en="Compare the Speed stats of monsters.">モンスター同士の素早さを比較するツール。</p>
+          </div>
+          <div class="related-tool">
+            <span>COMING LATER</span>
+            <h3 data-ja="パーティ構築" data-en="PARTY BUILDER">パーティ構築</h3>
+            <p data-ja="モンスターや技を組み合わせてパーティを構築するツール。"
+              data-en="Build a party by combining monsters and moves.">モンスターや技を組み合わせてパーティを構築するツール。</p>
+          </div>
+        </div>
+      </div>
     </section>
-
     <!-- NEWS -->
 
     <section class="content" id="news">
