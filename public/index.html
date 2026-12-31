@@ -246,6 +246,17 @@
       max-width: 680px;
     }
 
+    .game-screens {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 70px;
+    }
+
+    .game-screen-card {
+      min-width: 0;
+    }
+
     .game-screen-placeholder {
       position: relative;
       width: 100%;
@@ -254,7 +265,6 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      margin-bottom: 70px;
       background:
         radial-gradient(
           ellipse at center,
@@ -263,22 +273,32 @@
           #111925 100%
         );
       border: 1px solid rgba(112,186,255,0.25);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.22);
     }
 
     .game-screen-placeholder::before {
       content: "";
       position: absolute;
-      inset: 12px;
+      inset: 10px;
       border: 1px solid rgba(255,255,255,0.08);
       pointer-events: none;
     }
 
     .placeholder-text {
       position: relative;
+      padding: 12px;
       color: rgba(255,255,255,0.55);
-      font-size: 13px;
-      letter-spacing: 4px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .game-screen-label {
+      margin-top: 16px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 1px;
       text-align: center;
     }
 
@@ -450,8 +470,14 @@
         margin-bottom: 38px;
       }
 
-      .game-screen-placeholder {
+      .game-screens {
+        grid-template-columns: 1fr;
+        gap: 28px;
         margin-bottom: 48px;
+      }
+
+      .game-screen-label {
+        margin-top: 12px;
       }
 
       .game-features {
@@ -493,7 +519,11 @@
 
       .placeholder-text {
         font-size: 10px;
-        letter-spacing: 2px;
+        letter-spacing: 1px;
+      }
+
+      .game-screen-label {
+        font-size: 13px;
       }
     }
   </style>
@@ -600,13 +630,59 @@
 
         <!-- ゲーム画面画像は完成後に差し替え -->
 
-        <div class="game-screen-placeholder">
-          <span
-            class="placeholder-text"
-            data-ja="GAMEPLAY SCREEN"
-            data-en="GAMEPLAY SCREEN">
-            GAMEPLAY SCREEN
-          </span>
+        <div class="game-screens">
+
+          <div class="game-screen-card">
+            <div class="game-screen-placeholder">
+              <span
+                class="placeholder-text"
+                data-ja="BATTLE SCREEN"
+                data-en="BATTLE SCREEN">
+                BATTLE SCREEN
+              </span>
+            </div>
+            <p
+              class="game-screen-label"
+              data-ja="対戦画面"
+              data-en="BATTLE">
+              対戦画面
+            </p>
+          </div>
+
+          <div class="game-screen-card">
+            <div class="game-screen-placeholder">
+              <span
+                class="placeholder-text"
+                data-ja="TEAM BUILDING"
+                data-en="TEAM BUILDING">
+                TEAM BUILDING
+              </span>
+            </div>
+            <p
+              class="game-screen-label"
+              data-ja="チーム編成画面"
+              data-en="TEAM BUILDING">
+              チーム編成画面
+            </p>
+          </div>
+
+          <div class="game-screen-card">
+            <div class="game-screen-placeholder">
+              <span
+                class="placeholder-text"
+                data-ja="SPECIAL CUT-IN"
+                data-en="SPECIAL CUT-IN">
+                SPECIAL CUT-IN
+              </span>
+            </div>
+            <p
+              class="game-screen-label"
+              data-ja="超覚醒・オーバードライブ"
+              data-en="SUPER AWAKENING / OVERDRIVE">
+              超覚醒・オーバードライブ
+            </p>
+          </div>
+
         </div>
 
         <!-- GAME FEATURES -->
